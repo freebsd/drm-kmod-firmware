@@ -1,6 +1,6 @@
 _VALID_I915KMODS=skylake broxton kabylake geminilake cannonlake \
 	icelake elkhartlake tigerlake rocketlake alderlake \
-	dg1 dg2 meteorlake battlemage lunarlake
+	dg1 dg2 meteorlake battlemage lunarlake pantherlake
 
 I915KMODS?=	${_VALID_I915KMODS}
 
@@ -128,6 +128,10 @@ SUBDIR+=	bmgdmc
 
 .if ${I915KMODS:Mlunarlake}
 SUBDIR+=	xe2lpddmc
+.endif
+
+.if ${I915KMODS:Mpantherlake}
+SUBDIR+=	xe3lpddmc
 .endif
 
 SUBDIR_PARALLEL=
